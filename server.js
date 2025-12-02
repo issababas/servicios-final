@@ -29,6 +29,11 @@ app.use('/api/devices', deviceRoutes);
 app.use('/api/sensors', sensorRoutes);
 app.use('/api/readings', readingRoutes);
 
+// Swagger Documentation
+const swaggerUi = require('swagger-ui-express');
+const swaggerSpecs = require('./src/config/swagger');
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpecs));
+
 app.get('/', (req, res) => res.json({ status: 'ok', message: 'SmartCity API' }));
 
 // error handler last
